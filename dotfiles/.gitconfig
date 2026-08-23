@@ -1,0 +1,33 @@
+[user]
+	name = Fuxmoder
+	email = fuxmoder@fux.gay
+[settings]
+  gpg = { format = "ssh";}
+[signing]
+  format = "ssh"
+  keyFile = "/home/.ssh/id_ed25519.pub"
+  signByDefault = true
+[merge]
+  tool = vimdiff
+[mergetool]
+  prompt = true
+[mergetool "vimdiff"]
+  cmd = nvim -d $LOCAL $REMOTE $MERGED -c '$wincmd w' -c 'wincmd J'
+[difftool]
+  prompt = false
+[diff]
+  tool = vimdiff
+[alias]
+  hide = update-index --assume-unchanged
+  unhide = update-index --no-assume-unchanged
+  unhide-all = update-index --really-refresh
+  hidden = !git ls-files -v | grep \"^[a-z]\"
+  ignored = !git status -s --ignored | grep \"^!!\"
+  fzf = !git log --pretty=oneline | fzf | cut -d' ' -f1
+[pull]
+  rebase = false
+[push]
+  autoSetupRemote = true
+[init]
+  defaultBranch = master
+

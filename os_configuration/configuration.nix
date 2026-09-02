@@ -10,6 +10,8 @@
       ./hardware-configuration.nix
     ];
 
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
   # Bootloader.
   boot.loader.grub.enable = true;
   boot.loader.grub.device = "/dev/sda";
@@ -107,8 +109,24 @@
     git
     gnupg
     openssh
+    libreoffice
+    php84Packages.composer
+    mysql84
+    yarn
+    dbeaver-bin
+    nodejs_26
+    rustup
+    docker-compose
   ];
 
+   services.mysql = {
+     enable = true;
+     package = pkgs.mysql84;
+   };
+
+  # Enable apache HTTP server 
+   services.httpd.enable = true;
+ 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
    programs.mtr.enable = true;
@@ -148,10 +166,10 @@
    };
 
   # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
+  # networking.firewall.allowedTCPPorts = [ 3306 ];
+  # networking.firewall.allowedUDPPorts = [ 3306 ];
   # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
+    networking.firewall.enable = false;
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

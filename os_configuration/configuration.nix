@@ -117,12 +117,23 @@
     nodejs_26
     rustup
     docker-compose
+    hexdump
+    nix-index
+    unrar
+    monero-gui
+    i2p
+    i2pd
+    metasploit
+    nmap
+    weechat
   ];
 
    services.mysql = {
      enable = true;
      package = pkgs.mysql84;
    };
+
+   services.i2p.enable = true;
 
   # Enable apache HTTP server 
    services.httpd.enable = true;
@@ -136,6 +147,12 @@
    programs.vscode.enable = true;
    programs.git = {
      enable = true;
+   };
+
+   programs.steam = {
+     enable = true;
+     remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
+     dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
    };
 
   # Enable the OpenSSH daemon.

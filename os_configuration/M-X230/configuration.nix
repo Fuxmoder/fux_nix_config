@@ -86,6 +86,14 @@
     ];
   };
 
+  users.users."n" = {
+    isNormalUser = true;
+    description = "n";
+    packages = with pkgs; [
+      kdePackages.kate
+    ];
+  };  
+
   users.users."fux".openssh.authorizedKeys.keyFiles = [
     /home/fux/.ssh/id_ed25519.pub
   ];
@@ -103,7 +111,7 @@
     apacheHttpd
     laravel
     php
-    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    vim
     wget
     sqlite
     git
@@ -121,27 +129,117 @@
     nix-index
     unrar
     monero-gui
-    i2p
-    i2pd
     metasploit
     nmap
     weechat
+    powershell
+    nix-index
+    unrar
+    biglybt
+    codeberg-cli
+    remmina
+    tor-browser
+    thunderbird
+    i2pd
+    i2pd-tools
+    zotero
+    texliveFull
+    gnat
+    gprbuild
   ];
 
-   services.mysql = {
+   
+   services.i2pd = {
+   enable = true;
+   port = 10765;
+   nat = true;
+   bandwidth = 9000;
+   enableIPv6 = true;
+   enableIPv4 = true;
+   upnp.enable = true;
+   ntcp2.enable = true;
+   ssu2.enable = true;
+   proto.httpProxy =  {
      enable = true;
-     package = pkgs.mysql84;
+     port = 4444;
+     };
+   proto.http = {
+     enable = true;
+     port = 7070;
+     };
+   proto.i2cp = {
+     enable = true;
+     port = 7654;
+   };
+   proto.sam = {
+     enable = true;
+     port = 7656;
+   };
+   proto.socksProxy = {
+     enable = true;
+     port = 4447;
+   };
+  # tunnels for email
+   outTunnels.pop3 = {
+   enable = true;
+   address = "127.0.0.1";
+   port = 7400;
+   destination = "pop.postman.i2p";
+   destinationPort = 110;
+   type = "client";
+   keys = "keys/pop3-keys.dat";
+   };
+   outTunnels.smtp = {
+   enable = true;
+   address = "127.0.0.1";
+   port = 7401;
+   destination = "smtp.postman.i2p";
+   destinationPort = 25;
+   type = "client";
+   keys = "keys/smtp-keys.dat";
+   };
+  # tunnel for irc
+   outTunnels.ircPostman = {
+   enable = true;
+   address = "127.0.0.1";
+   port = 6668;
+   destination = "irc.postman.i2p";
+   destinationPort = 6667;
+   keys = "keys/ircPostman-keys.dat";
+   };
    };
 
-   services.i2p.enable = true;
+   services.pcscd.enable = true;
+   
 
-  # Enable apache HTTP server 
-   services.httpd.enable = true;
+   services.tor = {
+     enable = true;
+
+   #Disable GeoIP | stops estimating the locations of tor nodes
+   enableGeoIP = false;
+
+   torsocks.enable = true;
+
+   client.enable = true;
+
+   relay = {
+     enable = true;
+     role = "relay";
+   };
+   
+   };
+
+   services.snowflake-proxy = {
+     enable = true;
+     capacity = 10;
+   };
  
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
    programs.mtr.enable = true;
    programs.gnupg.agent = {
+   enable = true;
+   pinentryPackage = pkgs.pinentry-curses;
    };
 
    programs.vscode.enable = true;
@@ -183,10 +281,10 @@
    };
 
   # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ 3306 ];
-  # networking.firewall.allowedUDPPorts = [ 3306 ];
+   networking.firewall.allowedTCPPorts = [ 10765 7654 7656 4447 7658 7400 7401 6668 ];
+   networking.firewall.allowedUDPPorts = [ 10765 7654 7656 4447 7658 7400 7401 6668 ];
   # Or disable the firewall altogether.
-    networking.firewall.enable = false;
+    networking.firewall.enable = true;
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
